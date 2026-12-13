@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Green Marketing Calendar — January &amp; February 2027</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
 <style>
   :root {
@@ -28,7 +25,7 @@
   body {
     background: var(--bg);
     color: var(--ink);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
@@ -66,7 +63,7 @@
     box-shadow: 0 4px 12px rgba(18, 43, 26, 0.12);
   }
   .brand h1 {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: Georgia, "Times New Roman", serif;
     font-weight: 700;
     font-size: clamp(24px, 3.6vw, 38px);
     margin: 0;
@@ -115,7 +112,7 @@
     max-width: 36ch;
   }
   .gate-month {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: Georgia, "Times New Roman", serif;
     font-weight: 700;
     font-size: clamp(28px, 4.5vw, 38px);
     color: var(--forest);
@@ -218,7 +215,7 @@
     background: var(--mint-pill);
   }
   .month-title {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: Georgia, "Times New Roman", serif;
     font-weight: 700;
     font-size: clamp(26px, 4vw, 34px);
     color: var(--forest);
@@ -314,7 +311,7 @@
     --fc-neutral-bg-color: #F7FAF5;
     --fc-today-bg-color: #F3F7F0;
     --fc-event-text-color: #111827;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: inherit;
   }
   .fc .fc-col-header-cell {
     background: var(--surface-soft);
@@ -329,7 +326,7 @@
     text-decoration: none;
   }
   .fc .fc-daygrid-day-number {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: Georgia, "Times New Roman", serif;
     font-weight: 600;
     font-size: 15px;
     color: var(--ink);
@@ -380,7 +377,7 @@
     background: var(--surface-soft) !important;
   }
   .fc .fc-list-day-text, .fc .fc-list-day-side-text {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: Georgia, "Times New Roman", serif;
     color: var(--forest);
     text-decoration: none;
   }
@@ -526,7 +523,7 @@
     margin-bottom: 14px;
   }
   .modal-date {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 25px;
     font-weight: 700;
     color: var(--forest);
@@ -623,7 +620,7 @@
   }
 </style>
 <script data-goatcounter="https://greencalendar.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="[https://gc.zgo.at/count.js](https://gc.zgo.at/count.js)"></script>
 </head>
 <body>
 
@@ -1669,7 +1666,9 @@ document.addEventListener('DOMContentLoaded', () => {
       activeFilter = pill.getAttribute('data-filter');
       calendar.removeAllEvents();
       calendar.addEventSource(getFilteredEvents());
-    });
+      const visibleDates = new Set(calendar.getEvents().map(e => e.startStr.slice(0, 10)));
+      document.querySelectorAll('.fc-daygrid-day').forEach(cell => {
+        cell.classList.toggle('has-events', visibleDates.has(cell.dataset.date));
   });
 
   // Month navigation arrows (< and >)
