@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Green Marketing Calendar 2027 — UAE &amp; Global Sustainability Roadmap</title>
   <meta name="description" content="Strategic 2027 campaign roadmap for sustainability observances, UAE regional milestones, and low-waste marketing angles by Nidhi S. Kumar." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-page: #f4f7f2;
@@ -57,7 +54,7 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-page);
       color: var(--forest);
       line-height: 1.55;
@@ -101,7 +98,7 @@
       border-radius: 11px;
       background: var(--forest);
       color: #f4f7f2;
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-weight: 700;
       font-size: 0.95rem;
       letter-spacing: 0.02em;
@@ -124,7 +121,7 @@
     }
 
     .gate-title {
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-size: 1.7rem;
       font-weight: 700;
       color: var(--forest);
@@ -308,7 +305,7 @@
     }
 
     .hero h1 {
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-size: clamp(1.85rem, 3.6vw, 2.55rem);
       font-weight: 700;
       color: var(--forest);
@@ -349,7 +346,7 @@
     }
 
     .kpi-value {
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-size: 1.65rem;
       font-weight: 700;
       color: var(--forest);
@@ -405,7 +402,7 @@
     }
 
     .month-title {
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-size: clamp(1.75rem, 3.2vw, 2.35rem);
       font-weight: 800;
       color: var(--forest);
@@ -788,7 +785,7 @@
     }
 
     .modal-title {
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-size: 1.55rem;
       font-weight: 700;
       color: var(--forest);
@@ -977,7 +974,7 @@
       </div>
 
       <h1 class="gate-title">Green Marketing Calendar</h1>
-      <p class="gate-sub">2027 UAE &amp; Global Sustainability Roadmap</p>
+      <p class="gate-sub">Enter to explore all the green marketing opportunities in the region and globally.</p>
 
       <form id="gateForm" class="gate-form" autocomplete="off">
         <input
@@ -1680,8 +1677,8 @@
       if (currentMonthIdx === 0) {
         // Viewing January 2027
         prevMonthBtn.classList.add("is-edge");
-        prevMonthBtn.title = "Archive months coming soon";
-        prevMonthBtn.setAttribute("aria-label", "Archive months coming soon");
+        prevMonthBtn.title = "Archive months coming soon, currently viewing January 2027.";
+        prevMonthBtn.setAttribute("aria-label", "Archive months coming soon, currently viewing January 2027.");
 
         nextMonthBtn.classList.remove("is-edge");
         nextMonthBtn.title = "Next: February 2027";
@@ -1693,15 +1690,14 @@
         prevMonthBtn.setAttribute("aria-label", "Previous month: January 2027");
 
         nextMonthBtn.classList.add("is-edge");
-        nextMonthBtn.title = "More 2027 months coming soon";
-        nextMonthBtn.setAttribute("aria-label", "More 2027 months coming soon");
+        nextMonthBtn.title = "Coming Soon";
+        nextMonthBtn.setAttribute("aria-label", "Coming Soon");
       }
     }
 
     prevMonthBtn.addEventListener("click", () => {
       if (currentMonthIdx === 0) {
-        // Keep exact text for < left of January 2027
-        navNotice.textContent = "Archive months coming soon — currently viewing January 2027.";
+        navNotice.textContent = "Archive months coming soon, currently viewing January 2027.";
       } else {
         currentMonthIdx -= 1;
         navNotice.textContent = "";
@@ -1711,13 +1707,11 @@
 
     nextMonthBtn.addEventListener("click", () => {
       if (currentMonthIdx < MONTHS_DATA.length - 1) {
-        // > next to January 2027 leads to February 2027
         currentMonthIdx += 1;
         navNotice.textContent = "";
         renderCalendar();
       } else {
-        // > after February 2027 shows coming soon message
-        navNotice.textContent = "March 2027 & upcoming months coming soon.";
+        navNotice.textContent = "Coming Soon";
       }
     });
 
