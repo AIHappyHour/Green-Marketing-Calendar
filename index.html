@@ -620,7 +620,7 @@
   }
 </style>
 <script data-goatcounter="https://greencalendar.goatcounter.com/count"
-        async src="[https://gc.zgo.at/count.js](https://gc.zgo.at/count.js)"></script>
+        async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -1669,6 +1669,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const visibleDates = new Set(calendar.getEvents().map(e => e.startStr.slice(0, 10)));
       document.querySelectorAll('.fc-daygrid-day').forEach(cell => {
         cell.classList.toggle('has-events', visibleDates.has(cell.dataset.date));
+      });
+    });
   });
 
   // Month navigation arrows (< and >)
